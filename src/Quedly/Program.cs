@@ -60,7 +60,9 @@ app.MapStaticAssets();
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode()
     .AddInteractiveWebAssemblyRenderMode()
-    .AddAdditionalAssemblies(typeof(Quedly.Client._Imports).Assembly);
+    .AddAdditionalAssemblies(
+        typeof(Quedly.Client._Imports).Assembly,
+        typeof(Quedly.UI._Imports).Assembly);
 
 // Add additional endpoints required by the Identity /Account Razor components.
 app.MapAdditionalIdentityEndpoints();

@@ -1,4 +1,6 @@
-﻿<Router AppAssembly="typeof(Program).Assembly" AdditionalAssemblies="new[] { typeof(Client._Imports).Assembly }" NotFoundPage="typeof(Quedly.Features.Diagnostics.NotFound)">
+﻿<Router AppAssembly="typeof(Program).Assembly"
+        AdditionalAssemblies="[typeof(Client._Imports).Assembly, typeof(UI._Imports).Assembly]"
+        NotFoundPage="typeof(Quedly.Features.Diagnostics.NotFound)">
     <Found Context="routeData">
         <AuthorizeRouteView RouteData="routeData" DefaultLayout="typeof(Quedly.Features.AppShell.MainLayout)">
             <NotAuthorized>

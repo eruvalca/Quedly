@@ -14,6 +14,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Quedly.Client\Quedly.Client.csproj" />
+    <ProjectReference Include="..\Quedly.UI\Quedly.UI.csproj" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" />
     <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" />
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" />

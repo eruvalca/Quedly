@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <AnalysisLevel>11-All</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <!-- Browser-loaded projects cannot use runtime-async because the WebAssembly
+         runtime currently rejects its AsyncHelpers method bodies. -->
+    <Features Condition="'$(MSBuildProjectName)' != 'Quedly.Client'
+        and '$(MSBuildProjectName)' != 'Quedly.UI'
+        and '$(MSBuildProjectName)' != 'Quedly.SharedCore'">$(Features);runtime-async=on</Features>
+    <MeziantouAnalysisMode>all-warnings</MeziantouAnalysisMode>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Meziantou.Analyzer" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

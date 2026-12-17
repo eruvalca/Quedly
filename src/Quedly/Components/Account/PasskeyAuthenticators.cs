@@ -7,9 +7,9 @@ namespace Quedly.Components.Account;
 // The AAGUID data is sourced from the community-maintained list at
 // https://github.com/passkeydeveloper/passkey-authenticator-aaguids.
 // You can add or modify authenticators as needed.
-public static class PasskeyAuthenticators
+internal static class PasskeyAuthenticators
 {
-    private static readonly Dictionary<Guid, string> KnownAuthenticators = new()
+    private static readonly Dictionary<Guid, string> _knownAuthenticators = new()
     {
         // Google Password Manager
         [new("ea9b8d66-4d01-1d21-3ce4-b6b48cb575d4")] = "Google Password Manager",
@@ -35,7 +35,7 @@ public static class PasskeyAuthenticators
     public static bool TryGetDefaultDisplayName(UserPasskeyInfo passkey, [NotNullWhen(true)] out string? defaultName)
     {
         if (passkey.Aaguid is { Length: 16 } aaguid &&
-            KnownAuthenticators.TryGetValue(new Guid(aaguid, bigEndian: true), out var name))
+            _knownAuthenticators.TryGetValue(new Guid(aaguid, bigEndian: true), out var name))
         {
             defaultName = name;
             return true;

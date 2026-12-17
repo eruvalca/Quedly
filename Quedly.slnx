@@ -4,6 +4,13 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="src/Quedly.Client/Quedly.Client.csproj" />
-  <Project Path="src/Quedly/Quedly.csproj" />
+  <Folder Name="/src/">
+    <Project Path="src/Quedly.Client/Quedly.Client.csproj" />
+    <Project Path="src/Quedly.SharedCore/Quedly.SharedCore.csproj" />
+    <Project Path="src/Quedly.UI/Quedly.UI.csproj" />
+    <Project Path="src/Quedly/Quedly.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Quedly.UnitTests/Quedly.UnitTests.csproj" />
+  </Folder>
 </Solution>

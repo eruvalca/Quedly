@@ -5,6 +5,7 @@
     <Platform Name="x86" />
   </Configurations>
   <Folder Name="/src/">
+    <Project Path="src/Quedly.AppHost/Quedly.AppHost.csproj" />
     <Project Path="src/Quedly.Client/Quedly.Client.csproj" />
     <Project Path="src/Quedly.SharedCore/Quedly.SharedCore.csproj" />
     <Project Path="src/Quedly.UI/Quedly.UI.csproj" />

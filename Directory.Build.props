@@ -6,6 +6,7 @@
          runtime currently rejects its AsyncHelpers method bodies. -->
     <Features Condition="'$(MSBuildProjectName)' != 'Quedly.Client'
         and '$(MSBuildProjectName)' != 'Quedly.UI'
+        and '$(MSBuildProjectName)' != 'Quedly.AppHost'
         and '$(MSBuildProjectName)' != 'Quedly.SharedCore'">$(Features);runtime-async=on</Features>
     <MeziantouAnalysisMode>all-warnings</MeziantouAnalysisMode>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>

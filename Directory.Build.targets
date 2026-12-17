@@ -1,0 +1,23 @@
+<Project>
+  <ItemGroup>
+    <_RazorComponentConventionFile
+      Include="$(MSBuildProjectDirectory)\**\*.razor"
+      Exclude="$(MSBuildProjectDirectory)\**\_Imports.razor;$(MSBuildProjectDirectory)\bin\**;$(MSBuildProjectDirectory)\obj\**" />
+  </ItemGroup>
+
+  <Target
+    Name="ValidateRazorComponentConvention"
+    BeforeTargets="CoreCompile"
+    Condition="'@(_RazorComponentConventionFile)' != ''">
+    <ItemGroup>
+      <_RazorComponentWithForbiddenCode
+        Include="@(_RazorComponentConventionFile)"
+        Condition="$([System.Text.RegularExpressions.Regex]::IsMatch($([System.IO.File]::ReadAllText('%(_RazorComponentConventionFile.FullPath)')), '(?m)^[\t ]*(@(?:code|functions)\b|@inject\b|@\{)'))" />
+    </ItemGroup>
+
+    <Error
+      Condition="'@(_RazorComponentWithForbiddenCode)' != ''"
+      Code="QUEDLY-RAZOR001"
+      Text="Inline C# directives are not allowed in Razor markup. Move component code to a matching .razor.cs file. Files: @(_RazorComponentWithForbiddenCode)" />
+  </Target>
+</Project>

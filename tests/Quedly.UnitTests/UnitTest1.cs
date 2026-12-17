@@ -1,4 +1,4 @@
-﻿namespace Quedly.UnitTests;
+namespace Quedly.UnitTests;
 
 public sealed class UnitTest1
 {

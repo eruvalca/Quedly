@@ -1,6 +1,6 @@
 <Project>
   <PropertyGroup>
-    <AnalysisLevel>11-All</AnalysisLevel>
+    <AnalysisLevel>latest-All</AnalysisLevel>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
     <!-- Browser-loaded projects cannot use runtime-async because the WebAssembly
          runtime currently rejects its AsyncHelpers method bodies. -->

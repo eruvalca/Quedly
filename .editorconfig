@@ -323,6 +323,9 @@ dotnet_diagnostic.IDE0058.severity = suggestion
 # Other C# rules continue to apply to code-behind.
 dotnet_diagnostic.CA1515.severity = none
 
+# IDE0046: Convert to conditional expression
+dotnet_diagnostic.IDE0046.severity = suggestion
+
 # [src/Taduli.ServiceDefaults/ServiceDefaultsExtensions.cs]
 # # Aspire service defaults intentionally use Microsoft's namespace to make the
 # # extension methods available to IHostApplicationBuilder and WebApplication.
@@ -332,11 +335,11 @@ dotnet_diagnostic.CA1515.severity = none
 # # Public component constructors require the Identity user type in their signature.
 # dotnet_diagnostic.CA1515.severity = none
 
-# [src/Taduli/Features/Account/IdentityRedirectManager.cs]
-# # Public component constructors require the redirect service in their signature.
-# dotnet_diagnostic.CA1515.severity = none
-# # Redirect targets are Razor route strings, including relative and queryless paths.
-# dotnet_diagnostic.CA1054.severity = none
+[src/Quedly/Components/Account/IdentityRedirectManager.cs]
+# Public component constructors require the redirect service in their signature.
+dotnet_diagnostic.CA1515.severity = none
+# Redirect targets are Razor route strings, including relative and queryless paths.
+dotnet_diagnostic.CA1054.severity = none
 
 [src/Quedly/Components/Account/IdentityComponentsEndpointRouteBuilderExtensions.cs]
 # ASP.NET Core's routing namespace exposes these extension methods on IEndpointRouteBuilder.

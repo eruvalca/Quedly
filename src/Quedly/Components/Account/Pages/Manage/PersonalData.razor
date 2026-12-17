@@ -1,14 +1,12 @@
-﻿@page "/Account/Manage/PersonalData"
+@page "/Account/Manage/PersonalData"
 
 @using Microsoft.AspNetCore.Identity
 @using Quedly.Data
 
-@inject UserManager<ApplicationUser> UserManager
-@inject IdentityRedirectManager RedirectManager
 
 <PageTitle>Personal Data</PageTitle>
 
-<StatusMessage Message="@message" />
+<StatusMessage Message="@_message" />
 <h3>Personal Data</h3>
 
 <div class="row">
@@ -25,25 +23,3 @@
         </p>
     </div>
 </div>
-
-@code {
-    private string? message;
-
-    [CascadingParameter]
-    private HttpContext HttpContext { get; set; } = default!;
-
-    [SupplyParameterFromTempData(Name = IdentityRedirectManager.StatusMessageKey)]
-    private string? IdentityStatusMessage { get; set; }
-
-    protected override async Task OnInitializedAsync()
-    {
-        message = IdentityStatusMessage;
-        IdentityStatusMessage = null;
-
-        var user = await UserManager.GetUserAsync(HttpContext.User);
-        if (user is null)
-        {
-            RedirectManager.RedirectTo("Account/InvalidUser");
-        }
-    }
-}

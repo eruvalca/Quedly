@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Components;
 
 namespace Quedly.Components.Account;
 
-internal sealed class IdentityRedirectManager(NavigationManager navigationManager)
+public sealed class IdentityRedirectManager(NavigationManager navigationManager)
 {
     public const string StatusMessageKey = "Identity.StatusMessage";
 
@@ -20,7 +20,7 @@ internal sealed class IdentityRedirectManager(NavigationManager navigationManage
         navigationManager.NavigateTo(uri);
     }
 
-    public void RedirectTo(string uri, Dictionary<string, object?> queryParameters)
+    public void RedirectTo(string uri, IReadOnlyDictionary<string, object?> queryParameters)
     {
         var uriWithoutQuery = navigationManager.ToAbsoluteUri(uri).GetLeftPart(UriPartial.Path);
         var newUri = navigationManager.GetUriWithQueryParameters(uriWithoutQuery, queryParameters);

@@ -1,22 +1,20 @@
-﻿@page "/Account/Manage/RenamePasskey/{Id}"
+@page "/Account/Manage/RenamePasskey/{Id}"
 
 @using Quedly.Data
 @using System.ComponentModel.DataAnnotations
 @using Microsoft.AspNetCore.Identity
 @using System.Buffers.Text
 
-@inject UserManager<ApplicationUser> UserManager
-@inject IdentityRedirectManager RedirectManager
 
-<EditForm Model="Input" OnValidSubmit="Rename" FormName="rename-passkey" method="post">
+<EditForm Model="Input" OnValidSubmit="RenameAsync" FormName="rename-passkey" method="post">
     <DataAnnotationsValidator />
-    @if (passkey?.Name is { } name)
+    @if (_passkey?.Name is { } name)
     {
         <h4>Enter a new name for your "@name" passkey</h4>
     }
     else
     {
-        <h4>Enter a name for your passkey</h4>
+        <h4>Enter a name for your _passkey</h4>
     }
     <hr />
     <div role="alert" aria-atomic="true">
@@ -31,75 +29,3 @@
         <button type="submit" class="w-100 btn btn-lg btn-primary">Continue</button>
     </div>
 </EditForm>
-
-@code {
-    private ApplicationUser? user;
-    private UserPasskeyInfo? passkey;
-
-    [CascadingParameter]
-    private HttpContext HttpContext { get; set; } = default!;
-
-    [SupplyParameterFromTempData(Name = IdentityRedirectManager.StatusMessageKey)]
-    private string? IdentityStatusMessage { get; set; }
-
-    [Parameter]
-    public string? Id { get; set; }
-
-    [SupplyParameterFromForm]
-    private InputModel Input { get; set; } = default!;
-
-    protected override async Task OnInitializedAsync()
-    {
-        IdentityStatusMessage = null;
-        Input ??= new();
-
-        user = (await UserManager.GetUserAsync(HttpContext.User))!;
-        if (user is null)
-        {
-            RedirectManager.RedirectTo("Account/InvalidUser");
-            return;
-        }
-
-        byte[] credentialId;
-        try
-        {
-            credentialId = Base64Url.DecodeFromChars(Id);
-        }
-        catch (FormatException)
-        {
-            IdentityStatusMessage = "Error: The specified passkey ID had an invalid format.";
-            RedirectManager.RedirectTo("Account/Manage/Passkeys");
-            return;
-        }
-
-        passkey = await UserManager.GetPasskeyAsync(user, credentialId);
-        if (passkey is null)
-        {
-            IdentityStatusMessage = "Error: The specified passkey could not be found.";
-            RedirectManager.RedirectTo("Account/Manage/Passkeys");
-            return;
-        }
-    }
-
-    private async Task Rename()
-    {
-        passkey!.Name = Input.Name;
-        var result = await UserManager.AddOrUpdatePasskeyAsync(user!, passkey);
-        if (!result.Succeeded)
-        {
-            IdentityStatusMessage = "Error: The passkey could not be updated.";
-            RedirectManager.RedirectTo("Account/Manage/Passkeys");
-            return;
-        }
-
-        IdentityStatusMessage = "Passkey updated successfully.";
-        RedirectManager.RedirectTo("Account/Manage/Passkeys");
-    }
-
-    private sealed class InputModel
-    {
-        [Required]
-        [StringLength(200, ErrorMessage = "Passkey names must be no longer than {1} characters.")]
-        public string Name { get; set; } = "";
-    }
-}

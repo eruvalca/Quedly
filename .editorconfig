@@ -335,17 +335,17 @@ dotnet_diagnostic.IDE0046.severity = suggestion
 # # Public component constructors require the Identity user type in their signature.
 # dotnet_diagnostic.CA1515.severity = none
 
-[src/Quedly/Components/Account/IdentityRedirectManager.cs]
+[src/Quedly/Features/Account/IdentityRedirectManager.cs]
 # Public component constructors require the redirect service in their signature.
 dotnet_diagnostic.CA1515.severity = none
 # Redirect targets are Razor route strings, including relative and queryless paths.
 dotnet_diagnostic.CA1054.severity = none
 
-[src/Quedly/Components/Account/IdentityComponentsEndpointRouteBuilderExtensions.cs]
+[src/Quedly/Features/Account/IdentityComponentsEndpointRouteBuilderExtensions.cs]
 # ASP.NET Core's routing namespace exposes these extension methods on IEndpointRouteBuilder.
 dotnet_diagnostic.IDE0130.severity = none
 
-[src/Quedly/Components/Account/PasskeyOperation.cs]
+[src/Quedly/Features/Account/PasskeyOperation.cs]
 # Exposed by a public Razor component parameter.
 dotnet_diagnostic.CA1515.severity = none
 

@@ -2,8 +2,8 @@ using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Quedly.Components;
-using Quedly.Components.Account;
 using Quedly.Data;
+using Quedly.Features.Account;
 
 var builder = WebApplication.CreateBuilder(args);
 

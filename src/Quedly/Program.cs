@@ -26,7 +26,13 @@ builder.Services.AddAuthentication(static options =>
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseSqlite(connectionString));
+    options.UseSqlServer(
+        connectionString,
+        static sqlServerOptions =>
+        {
+            sqlServerOptions.EnableRetryOnFailure();
+            sqlServerOptions.UseCompatibilityLevel(160);
+        }));
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
 builder.Services.AddIdentityCore<ApplicationUser>(static options =>
